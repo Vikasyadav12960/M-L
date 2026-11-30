@@ -14,6 +14,7 @@ const completed = new Set(saved.filter(id => topics.some(topic => topic.id === i
 const progress = document.querySelector('#progress');
 progress.max = topics.length;
 let chapter = chapters[0];
+let unfinishedOnly = false;
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -37,6 +38,16 @@ const filters = chapters.map(label => {
   return button;
 });
 document.querySelector('#chapters').append(...filters);
+
+const unfinishedLabel = element('label', '', 'check');
+const unfinishedCheckbox = element('input');
+unfinishedCheckbox.type = 'checkbox';
+unfinishedCheckbox.addEventListener('change', () => {
+  unfinishedOnly = unfinishedCheckbox.checked;
+  render();
+});
+unfinishedLabel.append(unfinishedCheckbox, document.createTextNode('Show unfinished topics only'));
+document.querySelector('#count').before(unfinishedLabel);
 
 function createTopic(topic) {
   const details = element('details', '', 'topic');
@@ -69,6 +80,13 @@ function createTopic(topic) {
     else completed.delete(topic.id);
     try { localStorage.setItem(storageKey, JSON.stringify([...completed])); } catch {}
     updateProgress();
+    if (unfinishedOnly) {
+      const nextSummary = details.nextElementSibling?.querySelector('summary')
+        || details.previousElementSibling?.querySelector('summary');
+      details.remove();
+      updateCount(list.children.length);
+      (nextSummary || unfinishedCheckbox).focus();
+    }
   });
   label.append(checkbox, document.createTextNode('Mark complete'));
   body.append(element('p', topic.intro, 'intro'), terms, label);
@@ -76,17 +94,22 @@ function createTopic(topic) {
   return details;
 }
 
+function updateCount(count) {
+  document.querySelector('#count').textContent = count
+    ? count + (count === 1 ? ' topic' : ' topics')
+    : 'No matching topics. Try a different search or filter.';
+}
+
 function render() {
   filters.forEach((button, index) => button.setAttribute('aria-pressed', String(chapters[index] === chapter)));
   const search = query.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const matching = topics.filter(topic => {
+    if (unfinishedOnly && completed.has(topic.id)) return false;
     const text = [topic.chapter, topic.title, topic.intro, ...topic.terms.flat()].join(' ').toLowerCase();
     return (chapter === chapters[0] || chapter === topic.chapter) && search.every(word => text.includes(word));
   });
   list.replaceChildren(...matching.map(createTopic));
-  document.querySelector('#count').textContent = matching.length
-    ? matching.length + (matching.length === 1 ? ' topic' : ' topics')
-    : 'No matching topics. Try a different search or chapter.';
+  updateCount(matching.length);
 }
 
 query.addEventListener('input', render);
