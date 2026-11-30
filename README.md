@@ -2,7 +2,13 @@
 
 A static study site based on the Machine Learning Study Guide deck. [Open the study guide](https://chadhuvukondi.netlify.app/).
 
-Search the curriculum, open a topic, and mark it complete when you finish. Turn on **Show unfinished topics only** to pick up where you left off. It works alongside the chapter buttons and search. The guide saves progress in your current browser. The house-price regression lab is available whenever you want to see how a prediction changes with house size.
+## What you can do today
+
+- Search the curriculum by topic or term, or use the chapter buttons to narrow the list.
+- Open a topic and mark it complete. Turn on **Show unfinished topics only** to pick up where you left off, even while using search or a chapter filter. Your progress is saved in the current browser.
+- Try the house-price regression lab. Move the size slider and compare predictions inside and outside the training range.
+
+The unfinished-topics filter is available on the live site.
 
 ## Run locally
 
