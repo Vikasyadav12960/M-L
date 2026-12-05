@@ -8,7 +8,7 @@ A static study site based on the Machine Learning Study Guide deck. [Open the st
 - Open a topic and mark it complete. Turn on **Show unfinished topics only** to pick up where you left off, even while using search or a chapter filter. Your progress is saved in the current browser.
 - Try the house-price regression lab. Move the size slider and compare predictions inside and outside the training range.
 
-The unfinished-topics filter is available on the live site.
+Completion is stored per browser and site address. Clearing site data resets it. If browser storage is unavailable, you can still mark topics during the current session.
 
 ## Run locally
 
@@ -23,5 +23,3 @@ In Netlify, import the repository and select the branch you want to publish. Lea
 - `index.html` and `style.css` define the layout and visual design.
 - `topics.js` contains the curriculum and definitions.
 - `app.js` handles search, filters, progress and the regression lab.
-
-
