@@ -23,3 +23,7 @@ In Netlify, import the repository and select the branch you want to publish. Lea
 - `index.html` and `style.css` define the layout and visual design.
 - `topics.js` contains the curriculum and definitions.
 - `app.js` handles search, filters, progress and the regression lab.
+
+## Contributing
+
+Keep each commit focused on one logical change. Include the tests and documentation that explain that change in the same commit.
